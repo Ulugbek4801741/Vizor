@@ -13,7 +13,18 @@ If (and only if) USD 5,000 is adopted as the equity value for 100% of the compan
 - This is a planning calculation, not a public offering price, market price, par/nominal value, or promise of return.
 - USD is not assumed to be the legally permitted nominal currency for any Uzbek joint-stock share. Legal form, denomination, registration, and applicable local rules must be confirmed before issuance.
 
-The founder has not yet approved a cap table or founder/investor/team allocation. No allocation is assumed in this draft.
+### Proposed founder / investor allocation (founder instruction; subject to legal approval)
+
+- Founder: 1% = 20,000 proposed units.
+- Investor pool: 99% = 1,980,000 proposed units.
+- Total: 2,000,000 proposed units = 100%.
+
+At the purely indicative USD 0.0025 per-unit arithmetic:
+- Founder 1% indicative value: USD 50.
+- Investor pool 99% indicative gross value: USD 4,950.
+- Total indicative value: USD 5,000.
+
+This is not a verified valuation, a sale offer, or confirmation that the company may legally issue or sell these instruments. The 99% investor pool must not be marketed or sold until the issuer's legal form, corporate approvals, offering route, disclosures, and regulatory requirements are confirmed. The founder's 1% is a proposed allocation only; control, voting, dilution, and economic rights depend on the final legal documents.
 
 ## 2. Product scope
 
@@ -57,7 +68,7 @@ Use database transactions, unique constraints, non-negative balance checks, immu
 2. Legal form (for example, LLC/MChJ or JSC/AJ) and whether it is legally able to issue the intended instrument.
 3. Whether USD 5,000 is pre-money or post-money valuation, and the valuation date/basis.
 4. Authorized capital and legally approved share count/class/nominal value in the issuer's registration documents.
-5. Founder and other holder allocations approved by the founders and documented legally.
+5. Confirm and legally document the founder's proposed 1% (20,000 units) and investor pool of 99% (1,980,000 units), including voting, control, dilution, and economic rights.
 6. Registrar/custody model, investor eligibility, disclosures, tax treatment, and transfer restrictions.
 7. Whether a token is legally permitted and what rights it represents.
 
@@ -86,7 +97,13 @@ Use database transactions, unique constraints, non-negative balance checks, immu
   "implied_value_per_unit": 0.0025,
   "implied_value_currency": "USD",
   "issuer_legal_form": "pending_registration",
-  "cap_table": "not_approved",
+  "cap_table": {
+    "status": "proposed_subject_to_legal_approval",
+    "founder_units": 20000,
+    "founder_percent": 1,
+    "investor_pool_units": 1980000,
+    "investor_pool_percent": 99
+  },
   "issuance_status": "draft_not_issued",
   "trading_enabled": false,
   "deposits_enabled": false,
@@ -96,4 +113,4 @@ Use database transactions, unique constraints, non-negative balance checks, immu
 ```
 
 ---
-This document is a product/engineering specification, not legal, tax, valuation, or investment advice. The USD 5,000 estimate and 2,000,000 proposed units are founder-provided planning inputs and must not be represented as an independently verified valuation or issued securities.
+This document is a product/engineering specification, not legal, tax, valuation, or investment advice. The USD 5,000 estimate, 2,000,000 proposed units, and 1% founder / 99% investor-pool split are founder-provided planning inputs and must not be represented as an independently verified valuation or issued securities.
