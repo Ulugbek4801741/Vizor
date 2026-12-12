@@ -243,3 +243,8 @@ def admin_overview(db: Session = Depends(get_db), user: User = Depends(require_r
 @app.get("/api/system/status")
 def system_status(db: Session = Depends(get_db)):
     return {"api": "online", "database": "connected", "version": APP_VERSION}
+
+
+# Additive public contact settings API; existing routes remain unchanged.
+from app.contact import install_contact_routes
+install_contact_routes(app)
