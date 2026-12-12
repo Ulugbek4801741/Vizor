@@ -25,8 +25,8 @@ def install_contact_routes(app):
     router = APIRouter()
 
     def normalized_phone(value: str) -> str:
-        phone = re.sub(r"[\\s()\\-]", "", value)
-        if not re.fullmatch(r"\\+[1-9][0-9]{7,14}", phone):
+        phone = re.sub(r"[\s()\-]", "", value)
+        if not re.fullmatch(r"\+[1-9][0-9]{7,14}", phone):
             raise HTTPException(422, "Phone must use international format, e.g. +998919797236")
         return phone
 
